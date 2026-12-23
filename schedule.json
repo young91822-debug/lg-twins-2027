@@ -1,0 +1,1359 @@
+{
+  "season": 2027,
+  "source": "첨부 HTML 기반; KBO 상세 편성표 대조 필요",
+  "sourceUrl": "https://www.koreabaseball.com/MediaNews/Notice/View.aspx?bdSe=12278",
+  "verified": false,
+  "remaining": 9,
+  "games": [
+    {
+      "id": "LG-2027-03-20",
+      "date": "2027-03-20",
+      "opp": "한화",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "개막전",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-03-21",
+      "date": "2027-03-21",
+      "opp": "한화",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-03-23",
+      "date": "2027-03-23",
+      "opp": "키움",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-03-24",
+      "date": "2027-03-24",
+      "opp": "키움",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-03-25",
+      "date": "2027-03-25",
+      "opp": "키움",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-03-26",
+      "date": "2027-03-26",
+      "opp": "NC",
+      "isHome": false,
+      "stadium": "창원",
+      "stadiumFull": "창원NC파크 (창원)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-03-27",
+      "date": "2027-03-27",
+      "opp": "NC",
+      "isHome": false,
+      "stadium": "창원",
+      "stadiumFull": "창원NC파크 (창원)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-03-28",
+      "date": "2027-03-28",
+      "opp": "NC",
+      "isHome": false,
+      "stadium": "창원",
+      "stadiumFull": "창원NC파크 (창원)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-03-30",
+      "date": "2027-03-30",
+      "opp": "삼성",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-03-31",
+      "date": "2027-03-31",
+      "opp": "삼성",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-01",
+      "date": "2027-04-01",
+      "opp": "삼성",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-02",
+      "date": "2027-04-02",
+      "opp": "KT",
+      "isHome": false,
+      "stadium": "수원",
+      "stadiumFull": "수원KT위즈파크 (수원)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-03",
+      "date": "2027-04-03",
+      "opp": "KT",
+      "isHome": false,
+      "stadium": "수원",
+      "stadiumFull": "수원KT위즈파크 (수원)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-04",
+      "date": "2027-04-04",
+      "opp": "KT",
+      "isHome": false,
+      "stadium": "수원",
+      "stadiumFull": "수원KT위즈파크 (수원)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-06",
+      "date": "2027-04-06",
+      "opp": "롯데",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-07",
+      "date": "2027-04-07",
+      "opp": "롯데",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-08",
+      "date": "2027-04-08",
+      "opp": "롯데",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-09",
+      "date": "2027-04-09",
+      "opp": "KIA",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-10",
+      "date": "2027-04-10",
+      "opp": "KIA",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-11",
+      "date": "2027-04-11",
+      "opp": "KIA",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-13",
+      "date": "2027-04-13",
+      "opp": "SSG",
+      "isHome": false,
+      "stadium": "문학",
+      "stadiumFull": "인천SSG랜더스필드 (인천)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-14",
+      "date": "2027-04-14",
+      "opp": "SSG",
+      "isHome": false,
+      "stadium": "문학",
+      "stadiumFull": "인천SSG랜더스필드 (인천)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-15",
+      "date": "2027-04-15",
+      "opp": "SSG",
+      "isHome": false,
+      "stadium": "문학",
+      "stadiumFull": "인천SSG랜더스필드 (인천)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-16",
+      "date": "2027-04-16",
+      "opp": "두산",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-17",
+      "date": "2027-04-17",
+      "opp": "두산",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-18",
+      "date": "2027-04-18",
+      "opp": "두산",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-20",
+      "date": "2027-04-20",
+      "opp": "KT",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-21",
+      "date": "2027-04-21",
+      "opp": "KT",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-22",
+      "date": "2027-04-22",
+      "opp": "KT",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-23",
+      "date": "2027-04-23",
+      "opp": "롯데",
+      "isHome": false,
+      "stadium": "사직",
+      "stadiumFull": "사직야구장 (부산)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-24",
+      "date": "2027-04-24",
+      "opp": "롯데",
+      "isHome": false,
+      "stadium": "사직",
+      "stadiumFull": "사직야구장 (부산)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-25",
+      "date": "2027-04-25",
+      "opp": "롯데",
+      "isHome": false,
+      "stadium": "사직",
+      "stadiumFull": "사직야구장 (부산)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-27",
+      "date": "2027-04-27",
+      "opp": "삼성",
+      "isHome": false,
+      "stadium": "대구",
+      "stadiumFull": "대구삼성라이온즈파크 (대구)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-28",
+      "date": "2027-04-28",
+      "opp": "삼성",
+      "isHome": false,
+      "stadium": "대구",
+      "stadiumFull": "대구삼성라이온즈파크 (대구)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-29",
+      "date": "2027-04-29",
+      "opp": "삼성",
+      "isHome": false,
+      "stadium": "대구",
+      "stadiumFull": "대구삼성라이온즈파크 (대구)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-04-30",
+      "date": "2027-04-30",
+      "opp": "SSG",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-01",
+      "date": "2027-05-01",
+      "opp": "SSG",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-02",
+      "date": "2027-05-02",
+      "opp": "SSG",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-04",
+      "date": "2027-05-04",
+      "opp": "두산",
+      "isHome": false,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-05",
+      "date": "2027-05-05",
+      "opp": "두산",
+      "isHome": false,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "어린이날",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-06",
+      "date": "2027-05-06",
+      "opp": "두산",
+      "isHome": false,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-07",
+      "date": "2027-05-07",
+      "opp": "KIA",
+      "isHome": false,
+      "stadium": "광주",
+      "stadiumFull": "광주-기아챔피언스필드 (광주)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-08",
+      "date": "2027-05-08",
+      "opp": "KIA",
+      "isHome": false,
+      "stadium": "광주",
+      "stadiumFull": "광주-기아챔피언스필드 (광주)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-09",
+      "date": "2027-05-09",
+      "opp": "KIA",
+      "isHome": false,
+      "stadium": "광주",
+      "stadiumFull": "광주-기아챔피언스필드 (광주)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-11",
+      "date": "2027-05-11",
+      "opp": "NC",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-12",
+      "date": "2027-05-12",
+      "opp": "NC",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-13",
+      "date": "2027-05-13",
+      "opp": "NC",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-14",
+      "date": "2027-05-14",
+      "opp": "한화",
+      "isHome": false,
+      "stadium": "대전",
+      "stadiumFull": "대전 한화생명 볼파크 (대전)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-15",
+      "date": "2027-05-15",
+      "opp": "한화",
+      "isHome": false,
+      "stadium": "대전",
+      "stadiumFull": "대전 한화생명 볼파크 (대전)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-16",
+      "date": "2027-05-16",
+      "opp": "한화",
+      "isHome": false,
+      "stadium": "대전",
+      "stadiumFull": "대전 한화생명 볼파크 (대전)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-18",
+      "date": "2027-05-18",
+      "opp": "키움",
+      "isHome": false,
+      "stadium": "고척",
+      "stadiumFull": "고척스카이돔 (서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-19",
+      "date": "2027-05-19",
+      "opp": "키움",
+      "isHome": false,
+      "stadium": "고척",
+      "stadiumFull": "고척스카이돔 (서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-20",
+      "date": "2027-05-20",
+      "opp": "키움",
+      "isHome": false,
+      "stadium": "고척",
+      "stadiumFull": "고척스카이돔 (서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-21",
+      "date": "2027-05-21",
+      "opp": "KT",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-22",
+      "date": "2027-05-22",
+      "opp": "KT",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-23",
+      "date": "2027-05-23",
+      "opp": "KT",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-25",
+      "date": "2027-05-25",
+      "opp": "삼성",
+      "isHome": false,
+      "stadium": "대구",
+      "stadiumFull": "대구삼성라이온즈파크 (대구)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-26",
+      "date": "2027-05-26",
+      "opp": "삼성",
+      "isHome": false,
+      "stadium": "대구",
+      "stadiumFull": "대구삼성라이온즈파크 (대구)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-27",
+      "date": "2027-05-27",
+      "opp": "삼성",
+      "isHome": false,
+      "stadium": "대구",
+      "stadiumFull": "대구삼성라이온즈파크 (대구)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-28",
+      "date": "2027-05-28",
+      "opp": "NC",
+      "isHome": false,
+      "stadium": "창원",
+      "stadiumFull": "창원NC파크 (창원)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-05-29",
+      "date": "2027-05-29",
+      "opp": "NC",
+      "isHome": false,
+      "stadium": "창원",
+      "stadiumFull": "창원NC파크 (창원)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-05-30",
+      "date": "2027-05-30",
+      "opp": "NC",
+      "isHome": false,
+      "stadium": "창원",
+      "stadiumFull": "창원NC파크 (창원)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-01",
+      "date": "2027-06-01",
+      "opp": "KIA",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-02",
+      "date": "2027-06-02",
+      "opp": "KIA",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-03",
+      "date": "2027-06-03",
+      "opp": "KIA",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-04",
+      "date": "2027-06-04",
+      "opp": "롯데",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-05",
+      "date": "2027-06-05",
+      "opp": "롯데",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-06-06",
+      "date": "2027-06-06",
+      "opp": "롯데",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-06-08",
+      "date": "2027-06-08",
+      "opp": "SSG",
+      "isHome": false,
+      "stadium": "문학",
+      "stadiumFull": "인천SSG랜더스필드 (인천)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-09",
+      "date": "2027-06-09",
+      "opp": "SSG",
+      "isHome": false,
+      "stadium": "문학",
+      "stadiumFull": "인천SSG랜더스필드 (인천)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-10",
+      "date": "2027-06-10",
+      "opp": "SSG",
+      "isHome": false,
+      "stadium": "문학",
+      "stadiumFull": "인천SSG랜더스필드 (인천)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-11",
+      "date": "2027-06-11",
+      "opp": "두산",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-12",
+      "date": "2027-06-12",
+      "opp": "두산",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-06-13",
+      "date": "2027-06-13",
+      "opp": "두산",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-06-15",
+      "date": "2027-06-15",
+      "opp": "키움",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-16",
+      "date": "2027-06-16",
+      "opp": "키움",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-17",
+      "date": "2027-06-17",
+      "opp": "키움",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-18",
+      "date": "2027-06-18",
+      "opp": "한화",
+      "isHome": false,
+      "stadium": "대전",
+      "stadiumFull": "대전 한화생명 볼파크 (대전)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-19",
+      "date": "2027-06-19",
+      "opp": "한화",
+      "isHome": false,
+      "stadium": "대전",
+      "stadiumFull": "대전 한화생명 볼파크 (대전)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-06-20",
+      "date": "2027-06-20",
+      "opp": "한화",
+      "isHome": false,
+      "stadium": "대전",
+      "stadiumFull": "대전 한화생명 볼파크 (대전)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-06-22",
+      "date": "2027-06-22",
+      "opp": "NC",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-23",
+      "date": "2027-06-23",
+      "opp": "NC",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-24",
+      "date": "2027-06-24",
+      "opp": "NC",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-25",
+      "date": "2027-06-25",
+      "opp": "두산",
+      "isHome": false,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-26",
+      "date": "2027-06-26",
+      "opp": "두산",
+      "isHome": false,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-06-27",
+      "date": "2027-06-27",
+      "opp": "두산",
+      "isHome": false,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-06-29",
+      "date": "2027-06-29",
+      "opp": "롯데",
+      "isHome": false,
+      "stadium": "사직",
+      "stadiumFull": "사직야구장 (부산)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-06-30",
+      "date": "2027-06-30",
+      "opp": "롯데",
+      "isHome": false,
+      "stadium": "사직",
+      "stadiumFull": "사직야구장 (부산)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-01",
+      "date": "2027-07-01",
+      "opp": "롯데",
+      "isHome": false,
+      "stadium": "사직",
+      "stadiumFull": "사직야구장 (부산)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-08",
+      "date": "2027-07-08",
+      "opp": "한화",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "후반기",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-09",
+      "date": "2027-07-09",
+      "opp": "한화",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-10",
+      "date": "2027-07-10",
+      "opp": "한화",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-07-11",
+      "date": "2027-07-11",
+      "opp": "한화",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-07-13",
+      "date": "2027-07-13",
+      "opp": "KT",
+      "isHome": false,
+      "stadium": "수원",
+      "stadiumFull": "수원KT위즈파크 (수원)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-14",
+      "date": "2027-07-14",
+      "opp": "KT",
+      "isHome": false,
+      "stadium": "수원",
+      "stadiumFull": "수원KT위즈파크 (수원)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-15",
+      "date": "2027-07-15",
+      "opp": "KT",
+      "isHome": false,
+      "stadium": "수원",
+      "stadiumFull": "수원KT위즈파크 (수원)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-16",
+      "date": "2027-07-16",
+      "opp": "삼성",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-17",
+      "date": "2027-07-17",
+      "opp": "삼성",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-07-18",
+      "date": "2027-07-18",
+      "opp": "삼성",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-07-20",
+      "date": "2027-07-20",
+      "opp": "키움",
+      "isHome": false,
+      "stadium": "고척",
+      "stadiumFull": "고척스카이돔 (서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-21",
+      "date": "2027-07-21",
+      "opp": "키움",
+      "isHome": false,
+      "stadium": "고척",
+      "stadiumFull": "고척스카이돔 (서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-22",
+      "date": "2027-07-22",
+      "opp": "키움",
+      "isHome": false,
+      "stadium": "고척",
+      "stadiumFull": "고척스카이돔 (서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-23",
+      "date": "2027-07-23",
+      "opp": "KIA",
+      "isHome": false,
+      "stadium": "광주",
+      "stadiumFull": "광주-기아챔피언스필드 (광주)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-24",
+      "date": "2027-07-24",
+      "opp": "KIA",
+      "isHome": false,
+      "stadium": "광주",
+      "stadiumFull": "광주-기아챔피언스필드 (광주)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-07-25",
+      "date": "2027-07-25",
+      "opp": "KIA",
+      "isHome": false,
+      "stadium": "광주",
+      "stadiumFull": "광주-기아챔피언스필드 (광주)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-07-27",
+      "date": "2027-07-27",
+      "opp": "SSG",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-28",
+      "date": "2027-07-28",
+      "opp": "SSG",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-29",
+      "date": "2027-07-29",
+      "opp": "SSG",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-30",
+      "date": "2027-07-30",
+      "opp": "NC",
+      "isHome": false,
+      "stadium": "창원",
+      "stadiumFull": "창원NC파크 (창원)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-07-31",
+      "date": "2027-07-31",
+      "opp": "NC",
+      "isHome": false,
+      "stadium": "창원",
+      "stadiumFull": "창원NC파크 (창원)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-08-01",
+      "date": "2027-08-01",
+      "opp": "NC",
+      "isHome": false,
+      "stadium": "창원",
+      "stadiumFull": "창원NC파크 (창원)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-08-03",
+      "date": "2027-08-03",
+      "opp": "두산",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-04",
+      "date": "2027-08-04",
+      "opp": "두산",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-05",
+      "date": "2027-08-05",
+      "opp": "두산",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-06",
+      "date": "2027-08-06",
+      "opp": "한화",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-07",
+      "date": "2027-08-07",
+      "opp": "한화",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-08-08",
+      "date": "2027-08-08",
+      "opp": "한화",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-08-10",
+      "date": "2027-08-10",
+      "opp": "KIA",
+      "isHome": false,
+      "stadium": "광주",
+      "stadiumFull": "광주-기아챔피언스필드 (광주)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-11",
+      "date": "2027-08-11",
+      "opp": "KIA",
+      "isHome": false,
+      "stadium": "광주",
+      "stadiumFull": "광주-기아챔피언스필드 (광주)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-12",
+      "date": "2027-08-12",
+      "opp": "KIA",
+      "isHome": false,
+      "stadium": "광주",
+      "stadiumFull": "광주-기아챔피언스필드 (광주)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-13",
+      "date": "2027-08-13",
+      "opp": "롯데",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-14",
+      "date": "2027-08-14",
+      "opp": "롯데",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-08-15",
+      "date": "2027-08-15",
+      "opp": "롯데",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-08-17",
+      "date": "2027-08-17",
+      "opp": "KT",
+      "isHome": false,
+      "stadium": "수원",
+      "stadiumFull": "수원KT위즈파크 (수원)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-18",
+      "date": "2027-08-18",
+      "opp": "KT",
+      "isHome": false,
+      "stadium": "수원",
+      "stadiumFull": "수원KT위즈파크 (수원)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-19",
+      "date": "2027-08-19",
+      "opp": "KT",
+      "isHome": false,
+      "stadium": "수원",
+      "stadiumFull": "수원KT위즈파크 (수원)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-20",
+      "date": "2027-08-20",
+      "opp": "삼성",
+      "isHome": false,
+      "stadium": "대구",
+      "stadiumFull": "대구삼성라이온즈파크 (대구)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-21",
+      "date": "2027-08-21",
+      "opp": "삼성",
+      "isHome": false,
+      "stadium": "대구",
+      "stadiumFull": "대구삼성라이온즈파크 (대구)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-08-22",
+      "date": "2027-08-22",
+      "opp": "삼성",
+      "isHome": false,
+      "stadium": "대구",
+      "stadiumFull": "대구삼성라이온즈파크 (대구)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-08-24",
+      "date": "2027-08-24",
+      "opp": "키움",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-25",
+      "date": "2027-08-25",
+      "opp": "키움",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-26",
+      "date": "2027-08-26",
+      "opp": "키움",
+      "isHome": true,
+      "stadium": "잠실",
+      "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-27",
+      "date": "2027-08-27",
+      "opp": "SSG",
+      "isHome": false,
+      "stadium": "문학",
+      "stadiumFull": "인천SSG랜더스필드 (인천)",
+      "tag": "",
+      "time": "미정 (추후 공지)"
+    },
+    {
+      "id": "LG-2027-08-28",
+      "date": "2027-08-28",
+      "opp": "SSG",
+      "isHome": false,
+      "stadium": "문학",
+      "stadiumFull": "인천SSG랜더스필드 (인천)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    },
+    {
+      "id": "LG-2027-08-29",
+      "date": "2027-08-29",
+      "opp": "SSG",
+      "isHome": false,
+      "stadium": "문학",
+      "stadiumFull": "인천SSG랜더스필드 (인천)",
+      "tag": "",
+      "time": "18:00 (KBO 발표 기준)"
+    }
+  ]
+}
