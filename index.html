@@ -796,8 +796,10 @@ body {
   text-align: center;
 }
 .prompt-link:active { background: var(--red); }
+
+.extra{display:grid;gap:10px;margin:12px 0}.extra label{font-size:12px;font-weight:800;display:block}.extra input,.extra textarea,.extra select{width:100%;min-height:44px;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--white);color:var(--text);font:inherit}.extra textarea{min-height:80px}.extra button, .action{min-height:44px;border:1px solid var(--border);border-radius:10px;background:var(--black);color:white;padding:10px;font-weight:800;cursor:pointer}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mini{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--white)}.mini strong{display:block;font-size:20px;color:var(--red)}.bar{height:8px;background:var(--gray-bg);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}.game-entry{width:100%;min-height:44px;border:0;background:transparent;padding:2px;display:grid;gap:3px;cursor:pointer;color:var(--text)}.game-entry.selected{outline:2px solid var(--red);border-radius:5px}.day-cell{cursor:default;min-width:0}.day-cell .game-entry .res-badge{position:static;margin:auto}.list-item{width:100%;text-align:left;color:var(--text);font:inherit}.next{margin:12px 0;padding:12px;background:var(--white);border-radius:12px;border:1px solid var(--border)}.dark{--bg:#15151b;--white:#23232b;--black:#101014;--text:#f5f5f5;--text-muted:#c5c5d0;--border:#44444e;--gray-bg:#383842;--red-soft:#51243a}.dark .day-cell,.dark .list-item,.dark .memo-input{background:#292932;color:var(--text)}.dark .day-num,.dark .cal-month-title,.dark .wd,.dark .li-title,.dark .li-date .ld-md,.dark .sb-left .sb-v,.dark .dp-date,.dark .cell-place,.dark .cal-month-meta{color:var(--text)}.dark .m-tab:not(.active),.dark .go-btn:not(.on),.dark .game-pill.away{color:var(--text)}.dark .game-pill.away{background:#333}.dark .stadium-banner .sb-time{color:var(--text)}.photo{max-width:100%;max-height:240px;border-radius:10px}.footerline{font-size:12px;color:var(--text-muted);text-align:center}.res-btn{min-height:44px}.calendar-tools{display:flex;gap:8px;flex-wrap:wrap}.calendar-tools button{flex:1}.statusline{font-size:12px;color:var(--text-muted)}
 </style>
-</head>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#C30452"></head>
 <body>
 <div class="wrap">
   <header class="hero">
@@ -837,7 +839,7 @@ body {
     </div>
   </header>
 
-  <div class="month-bar" id="viewTabs"><button class="m-tab" id="calendarTab">월별 달력</button><button class="m-tab" id="listTab">전체 일정표</button></div>
+  <div class="next" id="nextGame"></div><div class="calendar-tools"><button class="action" id="today">오늘로 이동</button><button class="action" id="theme">다크모드</button></div><div class="month-bar" id="viewTabs"><button class="m-tab" id="calendarTab">월별 달력</button><button class="m-tab" id="listTab">전체 일정표</button><button class="m-tab" id="myTab">나의 직관</button><button class="m-tab" id="statsTab">직관 통계</button><button class="m-tab" id="stampTab">야구장 도장</button><button class="m-tab" id="diaryTab">직관 일기</button></div>
   <nav class="month-bar" id="monthBar" aria-label="월 선택"></nav>
   <div class="filter-row" id="filterRow" aria-label="경기 필터"></div>
   <div class="opp-strip" id="oppRow" aria-label="상대팀 필터"></div>
@@ -854,479 +856,51 @@ body {
     <a class="prompt-link" href="https://www.koreabaseball.com/MediaNews/Notice/View.aspx?bdSe=12278" target="_blank" rel="noopener">KBO 공식 발표 확인</a>
   </div>
   <section class="notice-card" style="display:block"><strong>내 기록 관리</strong><p>이 브라우저에만 저장됩니다. 다른 기기로 옮길 때 백업 파일을 사용하세요.</p><div class="month-bar"><button class="m-tab" id="backup">JSON 백업</button><button class="m-tab" id="restore">복원</button><button class="m-tab" id="reset">초기화</button></div><input type="file" id="restoreFile" accept=".json,application/json" hidden><div id="recordStatus" role="status"></div><div id="confirmBox" hidden><p id="confirmText"></p><button class="m-tab" id="yes">확인</button> <button class="m-tab" id="no">취소</button></div></section>
-  <div style="text-align:center;font-size:12px;color:#555">비공식 팬 제작 달력 · LG TWINS 2027</div>
+  <div style="text-align:center;font-size:12px;color:#555">온에어맘 · 비공식 팬 제작 달력 · LG TWINS 2027</div>
 </div>
 
 <script>
-(async function() {
-  const HOLIDAYS = {
-    "2027-05-05": "어린이날",
-    "2027-05-13": "부처님오신날",
-    "2027-06-06": "현충일",
-    "2027-08-15": "광복절"
-  };
-
-  const EVENTS = {
-    "2027-07-02": "올스타 휴식",
-    "2027-07-03": "올스타전",
-    "2027-07-04": "올스타 휴식",
-    "2027-07-05": "올스타 휴식",
-    "2027-07-06": "올스타 휴식",
-    "2027-07-07": "올스타 휴식"
-  };
-
-  const WD_NAMES = ["일", "월", "화", "수", "목", "금", "토"];
-
-  function parseDate(str) {
-    const [y, m, d] = str.split("-").map(Number);
-    return new Date(y, m - 1, d);
-  }
-  function fmtDate(dt) {
-    const y = dt.getFullYear();
-    const m = String(dt.getMonth() + 1).padStart(2, "0");
-    const d = String(dt.getDate()).padStart(2, "0");
-    return `${y}-${m}-${d}`;
-  }
-
-  const FALLBACK = {"season": 2027, "source": "첨부 HTML 기반; KBO 상세 편성표 대조 필요", "sourceUrl": "https://www.koreabaseball.com/MediaNews/Notice/View.aspx?bdSe=12278", "verified": false, "remaining": 9, "games": [{"id": "LG-2027-03-20", "date": "2027-03-20", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "개막전", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-21", "date": "2027-03-21", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-23", "date": "2027-03-23", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-24", "date": "2027-03-24", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-25", "date": "2027-03-25", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-26", "date": "2027-03-26", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-27", "date": "2027-03-27", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-03-28", "date": "2027-03-28", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-30", "date": "2027-03-30", "opp": "삼성", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-31", "date": "2027-03-31", "opp": "삼성", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-01", "date": "2027-04-01", "opp": "삼성", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-02", "date": "2027-04-02", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-03", "date": "2027-04-03", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-04", "date": "2027-04-04", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-06", "date": "2027-04-06", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-07", "date": "2027-04-07", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-08", "date": "2027-04-08", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-09", "date": "2027-04-09", "opp": "KIA", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-10", "date": "2027-04-10", "opp": "KIA", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-11", "date": "2027-04-11", "opp": "KIA", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-13", "date": "2027-04-13", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-14", "date": "2027-04-14", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-15", "date": "2027-04-15", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-16", "date": "2027-04-16", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-17", "date": "2027-04-17", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-18", "date": "2027-04-18", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-20", "date": "2027-04-20", "opp": "KT", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-21", "date": "2027-04-21", "opp": "KT", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-22", "date": "2027-04-22", "opp": "KT", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-23", "date": "2027-04-23", "opp": "롯데", "isHome": false, "stadium": "사직", "stadiumFull": "사직야구장 (부산)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-24", "date": "2027-04-24", "opp": "롯데", "isHome": false, "stadium": "사직", "stadiumFull": "사직야구장 (부산)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-25", "date": "2027-04-25", "opp": "롯데", "isHome": false, "stadium": "사직", "stadiumFull": "사직야구장 (부산)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-27", "date": "2027-04-27", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-28", "date": "2027-04-28", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-29", "date": "2027-04-29", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-30", "date": "2027-04-30", "opp": "SSG", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-01", "date": "2027-05-01", "opp": "SSG", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-02", "date": "2027-05-02", "opp": "SSG", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-04", "date": "2027-05-04", "opp": "두산", "isHome": false, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-05", "date": "2027-05-05", "opp": "두산", "isHome": false, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "어린이날", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-06", "date": "2027-05-06", "opp": "두산", "isHome": false, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-07", "date": "2027-05-07", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-08", "date": "2027-05-08", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-09", "date": "2027-05-09", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-11", "date": "2027-05-11", "opp": "NC", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-12", "date": "2027-05-12", "opp": "NC", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-13", "date": "2027-05-13", "opp": "NC", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-14", "date": "2027-05-14", "opp": "한화", "isHome": false, "stadium": "대전", "stadiumFull": "대전 한화생명 볼파크 (대전)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-15", "date": "2027-05-15", "opp": "한화", "isHome": false, "stadium": "대전", "stadiumFull": "대전 한화생명 볼파크 (대전)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-16", "date": "2027-05-16", "opp": "한화", "isHome": false, "stadium": "대전", "stadiumFull": "대전 한화생명 볼파크 (대전)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-18", "date": "2027-05-18", "opp": "키움", "isHome": false, "stadium": "고척", "stadiumFull": "고척스카이돔 (서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-19", "date": "2027-05-19", "opp": "키움", "isHome": false, "stadium": "고척", "stadiumFull": "고척스카이돔 (서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-20", "date": "2027-05-20", "opp": "키움", "isHome": false, "stadium": "고척", "stadiumFull": "고척스카이돔 (서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-21", "date": "2027-05-21", "opp": "KT", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-22", "date": "2027-05-22", "opp": "KT", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-23", "date": "2027-05-23", "opp": "KT", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-25", "date": "2027-05-25", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-26", "date": "2027-05-26", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-27", "date": "2027-05-27", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-28", "date": "2027-05-28", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-29", "date": "2027-05-29", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-05-30", "date": "2027-05-30", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-01", "date": "2027-06-01", "opp": "KIA", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-02", "date": "2027-06-02", "opp": "KIA", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-03", "date": "2027-06-03", "opp": "KIA", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-04", "date": "2027-06-04", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-05", "date": "2027-06-05", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-06", "date": "2027-06-06", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-08", "date": "2027-06-08", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-09", "date": "2027-06-09", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-10", "date": "2027-06-10", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-11", "date": "2027-06-11", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-12", "date": "2027-06-12", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-13", "date": "2027-06-13", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-15", "date": "2027-06-15", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-16", "date": "2027-06-16", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-17", "date": "2027-06-17", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-18", "date": "2027-06-18", "opp": "한화", "isHome": false, "stadium": "대전", "stadiumFull": "대전 한화생명 볼파크 (대전)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-19", "date": "2027-06-19", "opp": "한화", "isHome": false, "stadium": "대전", "stadiumFull": "대전 한화생명 볼파크 (대전)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-20", "date": "2027-06-20", "opp": "한화", "isHome": false, "stadium": "대전", "stadiumFull": "대전 한화생명 볼파크 (대전)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-22", "date": "2027-06-22", "opp": "NC", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-23", "date": "2027-06-23", "opp": "NC", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-24", "date": "2027-06-24", "opp": "NC", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-25", "date": "2027-06-25", "opp": "두산", "isHome": false, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-26", "date": "2027-06-26", "opp": "두산", "isHome": false, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-27", "date": "2027-06-27", "opp": "두산", "isHome": false, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-29", "date": "2027-06-29", "opp": "롯데", "isHome": false, "stadium": "사직", "stadiumFull": "사직야구장 (부산)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-30", "date": "2027-06-30", "opp": "롯데", "isHome": false, "stadium": "사직", "stadiumFull": "사직야구장 (부산)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-01", "date": "2027-07-01", "opp": "롯데", "isHome": false, "stadium": "사직", "stadiumFull": "사직야구장 (부산)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-08", "date": "2027-07-08", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "후반기", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-09", "date": "2027-07-09", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-10", "date": "2027-07-10", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-07-11", "date": "2027-07-11", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-07-13", "date": "2027-07-13", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-14", "date": "2027-07-14", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-15", "date": "2027-07-15", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-16", "date": "2027-07-16", "opp": "삼성", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-17", "date": "2027-07-17", "opp": "삼성", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-07-18", "date": "2027-07-18", "opp": "삼성", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-07-20", "date": "2027-07-20", "opp": "키움", "isHome": false, "stadium": "고척", "stadiumFull": "고척스카이돔 (서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-21", "date": "2027-07-21", "opp": "키움", "isHome": false, "stadium": "고척", "stadiumFull": "고척스카이돔 (서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-22", "date": "2027-07-22", "opp": "키움", "isHome": false, "stadium": "고척", "stadiumFull": "고척스카이돔 (서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-23", "date": "2027-07-23", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-24", "date": "2027-07-24", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-07-25", "date": "2027-07-25", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-07-27", "date": "2027-07-27", "opp": "SSG", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-28", "date": "2027-07-28", "opp": "SSG", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-29", "date": "2027-07-29", "opp": "SSG", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-30", "date": "2027-07-30", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-31", "date": "2027-07-31", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-01", "date": "2027-08-01", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-03", "date": "2027-08-03", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-04", "date": "2027-08-04", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-05", "date": "2027-08-05", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-06", "date": "2027-08-06", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-07", "date": "2027-08-07", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-08", "date": "2027-08-08", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-10", "date": "2027-08-10", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-11", "date": "2027-08-11", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-12", "date": "2027-08-12", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-13", "date": "2027-08-13", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-14", "date": "2027-08-14", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-15", "date": "2027-08-15", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-17", "date": "2027-08-17", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-18", "date": "2027-08-18", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-19", "date": "2027-08-19", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-20", "date": "2027-08-20", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-21", "date": "2027-08-21", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-22", "date": "2027-08-22", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-24", "date": "2027-08-24", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-25", "date": "2027-08-25", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-26", "date": "2027-08-26", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-27", "date": "2027-08-27", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-28", "date": "2027-08-28", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-29", "date": "2027-08-29", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "18:00 (KBO 발표 기준)"}]};
-  const GAMES = Object.create(null), GAMES_LIST = [];
-  function loadGames(data) {
-    if(data.season!==2027 || !Array.isArray(data.games) || data.games.length<135 || !Number.isInteger(data.remaining) || data.remaining<0 || data.remaining>9) throw Error('invalid schedule');
-    const ids=new Set(), dates=new Set();
-    const next=data.games.map(g=>{
-      if(!/^LG-[A-Za-z0-9-]+$/.test(g.id)||ids.has(g.id)||dates.has(g.date)||!/^2027-\d{2}-\d{2}$/.test(g.date)||!['두산','한화','KIA','삼성','롯데','SSG','KT','NC','키움'].includes(g.opp)||typeof g.isHome!=='boolean') throw Error('invalid game');
-      const d=parseDate(g.date); if(fmtDate(d)!==g.date) throw Error('invalid date');
-      for(const k of ['stadium','stadiumFull','tag','time']) if(typeof g[k]!=='string'||/[<>&"']/.test(g[k])) throw Error('invalid text');
-      ids.add(g.id); dates.add(g.date); return {...g,month:d.getMonth()+1,day:d.getDate(),dow:d.getDay(),isJamsil:g.stadium==='잠실'};
-    }).sort((a,b)=>a.date.localeCompare(b.date));
-    for(const k of Object.keys(GAMES)) delete GAMES[k]; GAMES_LIST.length=0;
-    for(const g of next){GAMES[g.date]=g;GAMES_LIST.push(g);}
-    document.getElementById('scheduleNotice').textContent=`${data.games.length}경기 수록 · 잔여 ${data.remaining}경기 추후 편성 · ${data.verified===true?'공식 상세 일정 대조 완료':'첨부 일정 기반 / 공식 상세표 대조 필요'}`;
-  }
-  loadGames(FALLBACK);
-  const OPPONENTS = ["전체", "두산", "한화", "KIA", "삼성", "롯데", "SSG", "KT", "NC", "키움"];
-  const MONTHS = [
-    { key: 3, label: "3월" },
-    { key: 4, label: "4월" },
-    { key: 5, label: "5월" },
-    { key: 6, label: "6월" },
-    { key: 7, label: "7월" },
-    { key: 8, label: "8월" },
-    { key: 9, label: "9월" },
-    { key: 10, label: "10월" },
-    { key: 11, label: "11월" },
-    { key: 12, label: "12월" },
-    { key: "list", label: "전체 일정표" }
-  ];
-  const FILTERS = [
-    { key: "all", label: "전체" },
-    { key: "home", label: "홈 (잠실)" },
-    { key: "away", label: "원정" },
-    { key: "jamsil", label: "잠실(홈+두산)" },
-    { key: "go", label: "★ 직관만" }
-  ];
-
-  let activeMonth = sessionStorage.getItem("lg_tab") || "3";
-  if (activeMonth !== "list") activeMonth = Number(activeMonth);
-  let activeFilter = sessionStorage.getItem("lg_filter") || "all";
-  let activeOpp = sessionStorage.getItem("lg_opp") || "전체";
-  let selectedDate = sessionStorage.getItem("lg_sel") || "2027-03-20";
-
-  function migrate(){for(const g of GAMES_LIST) for(const k of ['go','res','memo']){const old=`g_${g.date}_${k}`, next=`g_${g.id}_${k}`;if(localStorage.getItem(old)!==null){if(localStorage.getItem(next)===null)localStorage.setItem(next,localStorage.getItem(old));localStorage.removeItem(old);}}}
-  function getGo(ds) { return localStorage.getItem(`g_${GAMES[ds]?.id || ds}_go`) === "1"; }
-  function setGo(ds, val) {
-    if (val) localStorage.setItem(`g_${GAMES[ds]?.id || ds}_go`, "1");
-    else localStorage.removeItem(`g_${GAMES[ds]?.id || ds}_go`);
-  }
-  function getRes(ds) { return localStorage.getItem(`g_${GAMES[ds]?.id || ds}_res`) || ""; }
-  function setRes(ds, val) {
-    if (val) localStorage.setItem(`g_${GAMES[ds]?.id || ds}_res`, val);
-    else localStorage.removeItem(`g_${GAMES[ds]?.id || ds}_res`);
-  }
-  function getMemo(ds) { return localStorage.getItem(`g_${GAMES[ds]?.id || ds}_memo`) || ""; }
-  function setMemo(ds, val) {
-    const trimmed = val.trim();
-    if (trimmed) localStorage.setItem(`g_${GAMES[ds]?.id || ds}_memo`, trimmed);
-    else localStorage.removeItem(`g_${GAMES[ds]?.id || ds}_memo`);
-  }
-
-  function matchesFilter(g) {
-    if (!g) return false;
-    if (activeFilter === "home" && !g.isHome) return false;
-    if (activeFilter === "away" && g.isHome) return false;
-    if (activeFilter === "jamsil" && !g.isJamsil) return false;
-    if (activeFilter === "go" && !getGo(g.date)) return false;
-    if (activeOpp !== "전체" && g.opp !== activeOpp) return false;
-    return true;
-  }
-
-  function updateHeroStats() {
-    const now = new Date();
-    const todayZero = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const openDay = new Date(2027, 2, 20);
-    const diff = Math.round((openDay - todayZero) / 86400000);
-    const ddLabel = document.getElementById("ddayLabel");
-    const ddVal = document.getElementById("ddayVal");
-    if (diff > 0) {
-      ddLabel.textContent = "개막까지";
-      ddVal.textContent = `D-${diff}`;
-    } else if (diff === 0) {
-      ddLabel.textContent = "PLAY BALL";
-      ddVal.textContent = "D-DAY";
-    } else {
-      ddLabel.textContent = "2027 시즌";
-      ddVal.textContent = `D+${Math.abs(diff)}`;
-    }
-
-    const total = GAMES_LIST.length;
-    const homeCount = GAMES_LIST.filter(g => g.isHome).length;
-    const jamsilCount = GAMES_LIST.filter(g => g.isJamsil).length;
-    let goCount = 0, goW = 0, goL = 0, goD = 0;
-    GAMES_LIST.forEach(g => {
-      if (getGo(g.date)) {
-        goCount++;
-        const r = getRes(g.date);
-        if (r === "W") goW++;
-        else if (r === "L") goL++;
-        else if (r === "D") goD++;
-      }
-    });
-
-    document.getElementById("stTotal").textContent = String(total);
-    document.getElementById("stHome").textContent = String(homeCount);
-    document.querySelector(".stat-box.red .st-lbl").textContent = `홈 (잠실 ${jamsilCount})`;
-    document.getElementById("stGo").textContent = String(goCount);
-    document.getElementById("stWinRate").nextElementSibling.textContent = `직관 승률 · ${goW}승 ${goD}무 ${goL}패`;
-    const dec = goW + goL;
-    document.getElementById("stWinRate").textContent = dec > 0 ? `${Math.round((goW / dec) * 100)}%` : "-";
-  }
-
-  function renderMonthBar() {
-    const bar = document.getElementById("monthBar");
-    bar.innerHTML = "";
-    document.getElementById("calendarTab").classList.toggle("active",activeMonth!=="list");
-    document.getElementById("listTab").classList.toggle("active",activeMonth==="list");
-    bar.hidden=activeMonth==="list";
-    MONTHS.filter(m=>m.key!=="list" && (m.key<=8 || GAMES_LIST.some(g=>g.month===m.key))).forEach(m => {
-      const btn = document.createElement("button");
-      btn.className = "m-tab" + (activeMonth === m.key ? " active" : "");
-      btn.textContent = m.label;
-      btn.onclick = () => {
-        activeMonth = m.key;
-        sessionStorage.setItem("lg_tab", String(m.key));
-        renderAll();
-      };
-      bar.appendChild(btn);
-    });
-  }
-
-  function renderFilters() {
-    const row = document.getElementById("filterRow");
-    row.innerHTML = "";
-    FILTERS.forEach(f => {
-      const btn = document.createElement("button");
-      btn.className = "f-chip" + (activeFilter === f.key ? " active" : "");
-      btn.textContent = f.label;
-      btn.onclick = () => {
-        activeFilter = f.key;
-        sessionStorage.setItem("lg_filter", f.key);
-        renderAll();
-      };
-      row.appendChild(btn);
-    });
-
-    const oppRow = document.getElementById("oppRow");
-    oppRow.innerHTML = "";
-    OPPONENTS.forEach(o => {
-      const btn = document.createElement("button");
-      btn.className = "o-chip" + (activeOpp === o ? " active" : "");
-      btn.textContent = o === "전체" ? "전체 상대" : `vs ${o}`;
-      btn.onclick = () => {
-        activeOpp = o;
-        sessionStorage.setItem("lg_opp", o);
-        renderAll();
-      };
-      oppRow.appendChild(btn);
-    });
-  }
-
-  const DIAMOND_SVG = `<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-    <rect x="10" y="2" width="11.3" height="11.3" rx="1.5" transform="rotate(45 10 2)" stroke="#C30452" stroke-width="2" fill="#FCEAF1"/>
-    <circle cx="10" cy="10" r="1.8" fill="#121216"/>
-  </svg>`;
-
-  function renderCalendar(month) {
-    const view = document.getElementById("mainView");
-    const first = new Date(2027, month - 1, 1);
-    const lastDay = new Date(2027, month, 0).getDate();
-    const startDow = first.getDay();
-
-    const monthGames = GAMES_LIST.filter(g => g.month === month);
-    const mHome = monthGames.filter(g => g.isHome).length;
-    const mAway = monthGames.length - mHome;
-
-    let html = `
-      <div class="cal-head">
-        <div class="cal-title-wrap">
-          ${DIAMOND_SVG}
-          <div class="cal-month-title">2027년 ${month}월</div>
-        </div>
-        <div class="cal-month-meta">${monthGames.length}경기 · 홈 ${mHome} / 원정 ${mAway}</div>
-      </div>
-      <div class="weekdays">
-        ${WD_NAMES.map((w, i) => `<div class="wd ${i===0?'sun':i===6?'sat':''}">${w}</div>`).join("")}
-      </div>
-      <div class="days-grid">
-    `;
-
-    for (let i = 0; i < startDow; i++) {
-      html += `<div class="day-cell empty"></div>`;
-    }
-
-    for (let d = 1; d <= lastDay; d++) {
-      const ds = `2027-${String(month).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-      const dow = (startDow + d - 1) % 7;
-      const g = GAMES[ds];
-      const ev = EVENTS[ds];
-      const hol = HOLIDAYS[ds];
-      const isSel = selectedDate === ds;
-      const go = g && getGo(ds);
-      const res = g && getRes(ds);
-      const matched = g ? matchesFilter(g) : (activeFilter === "all" && activeOpp === "전체");
-
-      let cls = "day-cell";
-      if (dow === 0) cls += " sun";
-      if (dow === 6) cls += " sat";
-      if (hol) cls += " is-hol";
-      if (isSel) cls += " selected";
-      if (ev === "올스타전") cls += " holiday-bg";
-      if (g && !matched) cls += " dimmed";
-
-      html += `<button type="button" class="${cls}" data-date="${ds}">`;
-      if (go) html += `<span class="go-dot">★</span>`;
-      html += `<span class="day-num">${d}</span>`;
-
-      if (g) {
-        const pCls = g.isHome ? "home" : (g.isJamsil ? "away-jamsil" : "away");
-        html += `<span class="game-pill ${pCls}">${g.opp}</span>`;
-        html += `<span class="cell-place ${g.isHome ? 'home' : 'away'}">${g.stadium}</span>`;
-        if (g.tag === "개막전" || g.tag === "어린이날" || g.tag === "후반기") {
-          html += `<span class="cell-tag">${g.tag}</span>`;
-        }
-        if (res) {
-          html += `<span class="res-badge ${res}">${res === "R" ? "우" : res}</span>`;
-        }
-      } else if (ev) {
-        html += `<span class="game-pill event">${ev}</span>`;
-      } else if (hol) {
-        html += `<span class="cell-place" style="color:var(--red)">${hol.slice(0,3)}</span>`;
-      }
-      html += `</button>`;
-    }
-
-    html += `
-      </div>
-      <div class="legend">
-        <span class="leg-item"><i class="leg-swatch" style="background:var(--red)"></i>홈(잠실)</span>
-        <span class="leg-item"><i class="leg-swatch" style="background:var(--black)"></i>잠실 원정(두산)</span>
-        <span class="leg-item"><i class="leg-swatch" style="background:#FFFFFF;border:1.5px solid var(--black)"></i>타구장 원정</span>
-        <span class="leg-item"><span style="color:var(--red);font-weight:900">★</span>직관 체크</span>
-      </div>
-    `;
-    view.innerHTML = html;
-
-    view.querySelectorAll(".day-cell[data-date]").forEach(el => {
-      el.onclick = () => {
-        selectedDate = el.getAttribute("data-date");
-        sessionStorage.setItem("lg_sel", selectedDate);
-        renderCalendar(month);
-        renderDetail();
-        if (window.innerWidth < 780) {
-          document.getElementById("detailPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-      };
-    });
-  }
-
-  function renderList() {
-    const view = document.getElementById("mainView");
-    const list = GAMES_LIST.filter(matchesFilter);
-    let html = `
-      <div class="cal-head">
-        <div class="cal-title-wrap">
-          ${DIAMOND_SVG}
-          <div class="cal-month-title">전체 일정표</div>
-        </div>
-        <div class="cal-month-meta">조건 일치 ${list.length}경기</div>
-      </div>
-    `;
-    if (list.length === 0) {
-      html += `<div class="detail-empty">선택한 조건에 맞는 경기가 없어요.</div>`;
-    } else {
-      html += `<div class="list-wrap">`;
-      list.forEach(g => {
-        const isSel = selectedDate === g.date;
-        const go = getGo(g.date);
-        const res = getRes(g.date);
-        html += `
-          <div class="list-item ${isSel ? 'selected' : ''}" data-date="${g.date}">
-            <div class="li-date">
-              <div class="ld-md">${g.month}/${g.day}</div>
-              <div class="ld-wd">${WD_NAMES[g.dow]}요일</div>
-            </div>
-            <div class="li-body">
-              <div class="li-title">
-                <span>${g.isHome ? `${g.opp} vs LG` : `LG vs ${g.opp}`}</span>
-                <span class="tag-mini ${g.isHome ? 'home' : (g.isJamsil ? 'jamsil' : 'away')}">${g.isHome ? '홈' : (g.isJamsil ? '잠실원정' : '원정')}</span>
-                ${g.tag ? `<span class="tag-mini spec">${g.tag}</span>` : ''}
-              </div>
-              <div class="li-place ${g.isHome ? '' : 'away'}">📍 ${g.stadiumFull} · ${g.time}</div>
-            </div>
-            <div class="li-right">
-              ${go ? `<span style="color:var(--red);font-size:15px;font-weight:900">★</span>` : ''}
-              ${res ? `<span class="res-badge ${res}" style="position:static;width:20px;height:20px;font-size:10px">${res === 'R' ? '우' : res}</span>` : ''}
-            </div>
-          </div>
-        `;
-      });
-      html += `</div>`;
-    }
-    view.innerHTML = html;
-    view.querySelectorAll(".list-item[data-date]").forEach(el => {
-      el.onclick = () => {
-        selectedDate = el.getAttribute("data-date");
-        sessionStorage.setItem("lg_sel", selectedDate);
-        renderList();
-        renderDetail();
-        if (window.innerWidth < 780) {
-          document.getElementById("detailPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-      };
-    });
-  }
-
-  function renderDetail() {
-    const panel = document.getElementById("detailPanel");
-    const g = GAMES[selectedDate];
-    if (!g) {
-      const ev = EVENTS[selectedDate];
-      const hol = HOLIDAYS[selectedDate];
-      const dt = parseDate(selectedDate);
-      panel.innerHTML = `
-        <div class="dp-date"><span>${dt.getMonth()+1}월 ${dt.getDate()}일 (${WD_NAMES[dt.getDay()]})</span></div>
-        <div class="detail-empty">
-          ${ev ? `<strong style="color:var(--red);font-size:16px">${ev}</strong><br><br>` : ''}
-          ${hol ? `<strong style="color:var(--red)">${hol}</strong><br>` : ''}
-          이 날은 편성된 LG 트윈스 경기가 없어요.
-        </div>
-      `;
-      return;
-    }
-
-    const go = getGo(g.date);
-    const res = getRes(g.date);
-    const memo = getMemo(g.date);
-    const pillCls = g.isHome ? "home" : (g.isJamsil ? "away-jamsil" : "away");
-    const pillTxt = g.isHome ? "HOME · 잠실" : (g.isJamsil ? "AWAY · 잠실" : `AWAY · ${g.stadium}`);
-
-    panel.innerHTML = `
-      <div class="dp-date">
-        <span>${g.month}월 ${g.day}일 (${WD_NAMES[g.dow]})${HOLIDAYS[g.date] ? ' · ' + HOLIDAYS[g.date] : ''}</span>
-        <span class="dp-pill ${pillCls}">${pillTxt}</span>
-      </div>
-      <div class="dp-match">
-        <div class="team-side">
-          <div class="team-name ${g.isHome ? '' : 'lg'}">${g.isHome ? g.opp : 'LG'}</div>
-          <div class="team-role">AWAY</div>
-        </div>
-        <div class="vs-mark">VS</div>
-        <div class="team-side">
-          <div class="team-name ${g.isHome ? 'lg' : ''}">${g.isHome ? 'LG' : g.opp}</div>
-          <div class="team-role">HOME</div>
-        </div>
-      </div>
-      <div class="stadium-banner">
-        <div class="sb-left">
-          <div class="sb-k">경기 장소</div>
-          <div class="sb-v">${g.stadiumFull}</div>
-        </div>
-        <div class="sb-time">
-          ${g.time}
-          <span>개시 시간</span>
-        </div>
-      </div>
-      ${g.tag ? `<div style="margin-bottom:10px;font-size:12px;color:var(--red);font-weight:800">⚾ ${g.tag} 스페셜 매치업</div>` : ''}
-      <button type="button" class="go-btn ${go ? 'on' : ''}" id="toggleGoBtn">
-        ${go ? '★ 직관 티켓 체크 완료! (눌러서 해제)' : '☆ 이 경기 직관 체크하기'}
-      </button>
-      <div class="res-label">경기 결과 기록</div>
-      <div class="res-row">
-        ${[["W","승"],["L","패"],["D","무"],["R","우취"]].map(([k,l]) =>
-          `<button type="button" class="res-btn ${k} ${res===k?'active':''}" data-res="${k}">${l}</button>`
-        ).join("")}
-      </div>
-      <div class="res-label">직관 · 응원 메모</div>
-      <input type="text" class="memo-input" id="memoInput" maxlength="2000" placeholder="예: 1루 레드석 203블록, 아이들이랑 치맥!" value="">
-      <div class="memo-saved" id="memoSaved"></div>
-    `;
-
-    document.getElementById("toggleGoBtn").onclick = () => {
-      setGo(g.date, !getGo(g.date));
-      updateHeroStats();
-      if (activeMonth === "list") renderList();
-      else renderCalendar(activeMonth);
-      renderDetail();
-    };
-
-    panel.querySelectorAll(".res-btn").forEach(btn => {
-      btn.onclick = () => {
-        const k = btn.getAttribute("data-res");
-        setRes(g.date, getRes(g.date) === k ? "" : k);
-        updateHeroStats();
-        if (activeMonth === "list") renderList();
-        else renderCalendar(activeMonth);
-        renderDetail();
-      };
-    });
-
-    const memoEl = document.getElementById("memoInput");
-    memoEl.value = memo;
-    const savedEl = document.getElementById("memoSaved");
-    let timer = null;
-    memoEl.oninput = () => {
-      setMemo(g.date, memoEl.value);
-      clearTimeout(timer);
-      savedEl.textContent = "저장 중...";
-      timer = setTimeout(() => {
-        setMemo(g.date, memoEl.value);
-        savedEl.textContent = "저장됐어요";
-        setTimeout(() => { if (savedEl.textContent === "저장됐어요") savedEl.textContent = ""; }, 1200);
-      }, 350);
-    };
-  }
-
-  function renderAll() {
-    updateHeroStats();
-    renderMonthBar();
-    renderFilters();
-    if (activeMonth === "list") renderList();
-    else renderCalendar(activeMonth);
-    renderDetail();
-  }
-
-  const status=document.getElementById('recordStatus'), box=document.getElementById('confirmBox');
-  const keys=()=>Object.keys(localStorage).filter(k=>/^g_LG-[A-Za-z0-9-]+_(go|res|memo)$/.test(k));
-  let pending=null;
-  function ask(message,fn){document.getElementById('confirmText').textContent=message;pending=fn;box.hidden=false;}
-  document.getElementById('no').onclick=()=>{pending=null;box.hidden=true;};
-  document.getElementById('yes').onclick=()=>{try{pending?.();renderAll();status.textContent='처리 완료';}catch(e){status.textContent='처리 실패: 저장 공간을 확인하세요.';}finally{pending=null;box.hidden=true;}};
-  document.getElementById('reset').onclick=()=>ask('모든 직관 기록을 삭제할까요? 먼저 백업을 권장합니다.',()=>keys().forEach(k=>localStorage.removeItem(k)));
-  document.getElementById('backup').onclick=()=>{const records=Object.fromEntries(keys().map(k=>[k,localStorage.getItem(k)]));const url=URL.createObjectURL(new Blob([JSON.stringify({season:2027,records},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='LG-2027-records.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='백업 파일 생성 완료';};
-  const file=document.getElementById('restoreFile');document.getElementById('restore').onclick=()=>file.click();file.onchange=async()=>{try{const f=file.files[0];if(!f)return;if(f.size>2000000)throw Error();const data=JSON.parse(await f.text());if(data.season!==2027||!data.records||Array.isArray(data.records))throw Error();const entries=Object.entries(data.records);for(const [k,v] of entries){if(!/^g_LG-[A-Za-z0-9-]+_(go|res|memo)$/.test(k)||typeof v!=='string'||v.length>2000||(k.endsWith('_go')&&v!=='1')||(k.endsWith('_res')&&!['W','L','D','R'].includes(v)))throw Error();}ask('백업 기록을 병합할까요? 동일 경기의 기록은 백업값으로 변경됩니다.',()=>entries.forEach(([k,v])=>localStorage.setItem(k,v)));}catch(e){status.textContent='올바른 2027 기록 JSON 파일이 아닙니다.';}finally{file.value='';}};
-  document.getElementById('calendarTab').onclick=()=>{activeMonth=GAMES[selectedDate]?.month||3;renderAll();};document.getElementById('listTab').onclick=()=>{activeMonth='list';renderAll();};
-  migrate();renderAll();
-  try{const response=await fetch('./schedule.json',{cache:'no-store'});if(!response.ok)throw Error();loadGames(await response.json());document.getElementById('loadStatus').textContent='외부 일정 파일 불러오기 완료';migrate();renderAll();}catch(e){document.getElementById('loadStatus').textContent='내장 일정 사용 중 (외부 파일 로딩 실패 또는 오프라인)';}
-})();
-</script>
-</body>
-</html>
+const FALLBACK={"season": 2027, "source": "첨부 HTML 기반; KBO 상세 편성표 대조 필요", "sourceUrl": "https://www.koreabaseball.com/MediaNews/Notice/View.aspx?bdSe=12278", "verified": false, "remaining": 9, "games": [{"id": "LG-2027-03-20", "date": "2027-03-20", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "개막전", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-21", "date": "2027-03-21", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-23", "date": "2027-03-23", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-24", "date": "2027-03-24", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-25", "date": "2027-03-25", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-26", "date": "2027-03-26", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-27", "date": "2027-03-27", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-03-28", "date": "2027-03-28", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-30", "date": "2027-03-30", "opp": "삼성", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-03-31", "date": "2027-03-31", "opp": "삼성", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-01", "date": "2027-04-01", "opp": "삼성", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-02", "date": "2027-04-02", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-03", "date": "2027-04-03", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-04", "date": "2027-04-04", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-06", "date": "2027-04-06", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-07", "date": "2027-04-07", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-08", "date": "2027-04-08", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-09", "date": "2027-04-09", "opp": "KIA", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-10", "date": "2027-04-10", "opp": "KIA", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-11", "date": "2027-04-11", "opp": "KIA", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-13", "date": "2027-04-13", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-14", "date": "2027-04-14", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-15", "date": "2027-04-15", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-16", "date": "2027-04-16", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-17", "date": "2027-04-17", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-18", "date": "2027-04-18", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-20", "date": "2027-04-20", "opp": "KT", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-21", "date": "2027-04-21", "opp": "KT", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-22", "date": "2027-04-22", "opp": "KT", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-23", "date": "2027-04-23", "opp": "롯데", "isHome": false, "stadium": "사직", "stadiumFull": "사직야구장 (부산)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-24", "date": "2027-04-24", "opp": "롯데", "isHome": false, "stadium": "사직", "stadiumFull": "사직야구장 (부산)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-25", "date": "2027-04-25", "opp": "롯데", "isHome": false, "stadium": "사직", "stadiumFull": "사직야구장 (부산)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-27", "date": "2027-04-27", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-28", "date": "2027-04-28", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-29", "date": "2027-04-29", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-04-30", "date": "2027-04-30", "opp": "SSG", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-01", "date": "2027-05-01", "opp": "SSG", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-02", "date": "2027-05-02", "opp": "SSG", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-04", "date": "2027-05-04", "opp": "두산", "isHome": false, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-05", "date": "2027-05-05", "opp": "두산", "isHome": false, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "어린이날", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-06", "date": "2027-05-06", "opp": "두산", "isHome": false, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-07", "date": "2027-05-07", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-08", "date": "2027-05-08", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-09", "date": "2027-05-09", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-11", "date": "2027-05-11", "opp": "NC", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-12", "date": "2027-05-12", "opp": "NC", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-13", "date": "2027-05-13", "opp": "NC", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-14", "date": "2027-05-14", "opp": "한화", "isHome": false, "stadium": "대전", "stadiumFull": "대전 한화생명 볼파크 (대전)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-15", "date": "2027-05-15", "opp": "한화", "isHome": false, "stadium": "대전", "stadiumFull": "대전 한화생명 볼파크 (대전)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-16", "date": "2027-05-16", "opp": "한화", "isHome": false, "stadium": "대전", "stadiumFull": "대전 한화생명 볼파크 (대전)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-18", "date": "2027-05-18", "opp": "키움", "isHome": false, "stadium": "고척", "stadiumFull": "고척스카이돔 (서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-19", "date": "2027-05-19", "opp": "키움", "isHome": false, "stadium": "고척", "stadiumFull": "고척스카이돔 (서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-20", "date": "2027-05-20", "opp": "키움", "isHome": false, "stadium": "고척", "stadiumFull": "고척스카이돔 (서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-21", "date": "2027-05-21", "opp": "KT", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-22", "date": "2027-05-22", "opp": "KT", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-23", "date": "2027-05-23", "opp": "KT", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-25", "date": "2027-05-25", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-26", "date": "2027-05-26", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-27", "date": "2027-05-27", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-28", "date": "2027-05-28", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-05-29", "date": "2027-05-29", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-05-30", "date": "2027-05-30", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-01", "date": "2027-06-01", "opp": "KIA", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-02", "date": "2027-06-02", "opp": "KIA", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-03", "date": "2027-06-03", "opp": "KIA", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-04", "date": "2027-06-04", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-05", "date": "2027-06-05", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-06", "date": "2027-06-06", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-08", "date": "2027-06-08", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-09", "date": "2027-06-09", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-10", "date": "2027-06-10", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-11", "date": "2027-06-11", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-12", "date": "2027-06-12", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-13", "date": "2027-06-13", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-15", "date": "2027-06-15", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-16", "date": "2027-06-16", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-17", "date": "2027-06-17", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-18", "date": "2027-06-18", "opp": "한화", "isHome": false, "stadium": "대전", "stadiumFull": "대전 한화생명 볼파크 (대전)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-19", "date": "2027-06-19", "opp": "한화", "isHome": false, "stadium": "대전", "stadiumFull": "대전 한화생명 볼파크 (대전)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-20", "date": "2027-06-20", "opp": "한화", "isHome": false, "stadium": "대전", "stadiumFull": "대전 한화생명 볼파크 (대전)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-22", "date": "2027-06-22", "opp": "NC", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-23", "date": "2027-06-23", "opp": "NC", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-24", "date": "2027-06-24", "opp": "NC", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-25", "date": "2027-06-25", "opp": "두산", "isHome": false, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-26", "date": "2027-06-26", "opp": "두산", "isHome": false, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-27", "date": "2027-06-27", "opp": "두산", "isHome": false, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-06-29", "date": "2027-06-29", "opp": "롯데", "isHome": false, "stadium": "사직", "stadiumFull": "사직야구장 (부산)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-06-30", "date": "2027-06-30", "opp": "롯데", "isHome": false, "stadium": "사직", "stadiumFull": "사직야구장 (부산)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-01", "date": "2027-07-01", "opp": "롯데", "isHome": false, "stadium": "사직", "stadiumFull": "사직야구장 (부산)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-08", "date": "2027-07-08", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "후반기", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-09", "date": "2027-07-09", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-10", "date": "2027-07-10", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-07-11", "date": "2027-07-11", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-07-13", "date": "2027-07-13", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-14", "date": "2027-07-14", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-15", "date": "2027-07-15", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-16", "date": "2027-07-16", "opp": "삼성", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-17", "date": "2027-07-17", "opp": "삼성", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-07-18", "date": "2027-07-18", "opp": "삼성", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-07-20", "date": "2027-07-20", "opp": "키움", "isHome": false, "stadium": "고척", "stadiumFull": "고척스카이돔 (서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-21", "date": "2027-07-21", "opp": "키움", "isHome": false, "stadium": "고척", "stadiumFull": "고척스카이돔 (서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-22", "date": "2027-07-22", "opp": "키움", "isHome": false, "stadium": "고척", "stadiumFull": "고척스카이돔 (서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-23", "date": "2027-07-23", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-24", "date": "2027-07-24", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-07-25", "date": "2027-07-25", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-07-27", "date": "2027-07-27", "opp": "SSG", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-28", "date": "2027-07-28", "opp": "SSG", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-29", "date": "2027-07-29", "opp": "SSG", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-30", "date": "2027-07-30", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-07-31", "date": "2027-07-31", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-01", "date": "2027-08-01", "opp": "NC", "isHome": false, "stadium": "창원", "stadiumFull": "창원NC파크 (창원)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-03", "date": "2027-08-03", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-04", "date": "2027-08-04", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-05", "date": "2027-08-05", "opp": "두산", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-06", "date": "2027-08-06", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-07", "date": "2027-08-07", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-08", "date": "2027-08-08", "opp": "한화", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-10", "date": "2027-08-10", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-11", "date": "2027-08-11", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-12", "date": "2027-08-12", "opp": "KIA", "isHome": false, "stadium": "광주", "stadiumFull": "광주-기아챔피언스필드 (광주)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-13", "date": "2027-08-13", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-14", "date": "2027-08-14", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-15", "date": "2027-08-15", "opp": "롯데", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-17", "date": "2027-08-17", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-18", "date": "2027-08-18", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-19", "date": "2027-08-19", "opp": "KT", "isHome": false, "stadium": "수원", "stadiumFull": "수원KT위즈파크 (수원)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-20", "date": "2027-08-20", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-21", "date": "2027-08-21", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-22", "date": "2027-08-22", "opp": "삼성", "isHome": false, "stadium": "대구", "stadiumFull": "대구삼성라이온즈파크 (대구)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-24", "date": "2027-08-24", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-25", "date": "2027-08-25", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-26", "date": "2027-08-26", "opp": "키움", "isHome": true, "stadium": "잠실", "stadiumFull": "잠실 올림픽주경기장 (임시 야구장, 서울)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-27", "date": "2027-08-27", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "미정 (추후 공지)"}, {"id": "LG-2027-08-28", "date": "2027-08-28", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "18:00 (KBO 발표 기준)"}, {"id": "LG-2027-08-29", "date": "2027-08-29", "opp": "SSG", "isHome": false, "stadium": "문학", "stadiumFull": "인천SSG랜더스필드 (인천)", "tag": "", "time": "18:00 (KBO 발표 기준)"}]};
+'use strict';
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const dateObj=d=>new Date(d+'T00:00:00+09:00'), wd=d=>new Intl.DateTimeFormat('ko-KR',{weekday:'short',timeZone:'Asia/Seoul'}).format(dateObj(d));
+let games=[], meta=FALLBACK, tab='calendar', month=3, filter='all', opp='전체', selected='', pending=null;
+const prefix='lg2027_v2_', key=id=>prefix+'game_'+id, goalKey=prefix+'goal';
+function read(k){try{return localStorage.getItem(k)}catch(e){$('recordStatus').textContent='브라우저 저장소에 접근할 수 없어요.';return null}}
+function write(k,v){try{localStorage.setItem(k,v);return true}catch(e){$('recordStatus').textContent='저장 실패: 브라우저 저장 공간 또는 설정을 확인하세요.';return false}}
+function record(g){try{return JSON.parse(read(key(g.id))||'{}')||{}}catch{return {}}}
+function update(g,patch){if(!write(key(g.id),JSON.stringify({...record(g),...patch})))return false;return true}
+function migrate(){for(const g of games){if(read(key(g.id))!==null)continue;const old=k=>read('g_'+g.id+'_'+k)??read('g_'+g.date+'_'+k);const r={status:old('go')==='1'?'done':'',result:old('res')||'',memo:old('memo')||''};if(r.status||r.result||r.memo)write(key(g.id),JSON.stringify(r));}}
+function load(d){if(d.season!==2027||!Array.isArray(d.games)||d.games.length<135||!Number.isInteger(d.remaining)||d.remaining<0||d.remaining>9)throw Error('schedule');const ids=new Set();for(const g of d.games){if(!/^LG-[\w-]+$/.test(g.id)||ids.has(g.id)||!/^2027-\d\d-\d\d$/.test(g.date)||!Number.isFinite(+dateObj(g.date))||!['두산','한화','KIA','삼성','롯데','SSG','KT','NC','키움'].includes(g.opp)||typeof g.isHome!=='boolean'||!['stadium','stadiumFull','time'].every(k=>typeof g[k]==='string'))throw Error('game');ids.add(g.id)}meta=d;games=[...d.games].sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));migrate();if(!games.some(g=>g.id===selected))selected=games[0].id;$('scheduleNotice').textContent=`${games.length}경기 · 잔여 ${d.remaining}경기 · ${d.verified?'공식 상세표 대조 완료':'첨부 일정 기반 / 공식 상세표 대조 필요'} · 일정 업데이트: ${d.updatedAt||'기존 자료 (날짜 미기재)'}`;}
+const statusName={plan:'예정',booked:'예매',done:'직관'}, resultName={W:'승',L:'패',D:'무',R:'우취'};
+const canceled=g=>g.status==='cancelled'||g.status==='canceled'||record(g).result==='R';
+const attended=g=>record(g).status==='done'&&!canceled(g);
+function stats(list){let w=0,l=0,d=0,streak=0,best=0,n=0;for(const g of list){if(!attended(g))continue;n++;switch(record(g).result){case 'W':w++;best=Math.max(best,++streak);break;case 'L':l++;streak=0;break;case 'D':d++;break;default:streak=0;}}return {n,w,l,d,best,rate:w+l?(100*w/(w+l)).toFixed(1)+'%':'—'}}
+function match(g){return (opp==='전체'||g.opp===opp)&&({all:true,home:g.isHome,away:!g.isHome,jamsil:g.stadium==='잠실',plan:record(g).status==='plan',booked:record(g).status==='booked',done:attended(g)}[filter]??true)}
+function download(name,data){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function hero(){const t=stats(games), diff=Math.round((dateObj('2027-03-20')-dateObj(today()))/86400000);$('ddayLabel').textContent=diff>0?'개막까지':'2027 시즌';$('ddayVal').textContent=diff>0?'D-'+diff:diff===0?'D-DAY':'D+'+(-diff);$('stTotal').textContent=games.length;$('stHome').textContent=games.filter(g=>g.isHome).length;document.querySelector('.stat-box.red .st-lbl').textContent='홈 (잠실 '+games.filter(g=>g.stadium==='잠실').length+')';$('stGo').textContent=t.n;$('stWinRate').textContent=t.rate;$('stWinRate').nextElementSibling.textContent=`${t.w}승 ${t.d}무 ${t.l}패 · 직관 승률`;const next=games.find(g=>g.date>=today()&&!canceled(g));$('nextGame').innerHTML=next?`<b>다음 경기</b> · ${esc(next.date)} (${wd(next.date)}) · LG vs ${esc(next.opp)} · ${esc(next.stadium)}<br><small>${esc(next.time)}</small>`:'예정된 경기가 없습니다.';}
+function buttons(id,items,current,fn,cls){$(id).replaceChildren(...items.map(([v,l])=>{const b=document.createElement('button');b.className=cls+(v===current?' active':'');b.textContent=l;b.onclick=()=>fn(v);return b}))}
+function choose(id){selected=id;render();if(innerWidth<780)$('detailPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function gameMarkup(g){const r=record(g);return `<button class="game-entry ${selected===g.id?'selected':''}" data-game="${esc(g.id)}"><span class="game-pill ${g.isHome?'home':g.stadium==='잠실'?'away-jamsil':'away'}">${esc(g.opp)}</span><span class="cell-place">${esc(g.stadium)}</span><small>${esc(statusName[r.status]||'')} ${esc(resultName[r.result]||'')}${g.status==='cancelled'?' 취소':''}</small></button>`}
+function calendar(){const start=new Date(2027,month-1,1).getDay(), days=new Date(2027,month,0).getDate();let h=`<div class="cal-head"><b class="cal-month-title">2027년 ${month}월</b></div><div class="weekdays">${['일','월','화','수','목','금','토'].map(x=>`<div class="wd">${x}</div>`).join('')}</div><div class="days-grid">${'<div></div>'.repeat(start)}`;for(let d=1;d<=days;d++){const ds=`2027-${String(month).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const list=games.filter(g=>g.date===ds);h+=`<div class="day-cell ${ds===today()?'holiday-bg':''}"><span class="day-num">${d}</span>${list.filter(match).map(gameMarkup).join('')}${list.length>1?'<small>더블헤더</small>':''}</div>`}return h+'</div><div class="legend">빨강 홈 · 검정 잠실 원정 · 흰색 타구장 원정</div>'}
+function listView(list){return list.length?list.map(g=>{const r=record(g);return `<button class="list-item ${selected===g.id?'selected':''}" data-game="${esc(g.id)}"><span class="li-date">${esc(g.date.slice(5))}<br>${wd(g.date)}</span><span class="li-body"><b class="li-title">LG vs ${esc(g.opp)} · ${g.isHome?'홈':'원정'}</b><span class="li-place">${esc(g.stadium)} · ${esc(g.time)}</span><br><small>${esc(statusName[r.status]||'')} ${esc(resultName[r.result]||'')}</small></span></button>`}).join(''):'<p class="detail-empty">해당하는 경기가 없어요.</p>'}
+function metric(title,value){return `<div class="mini">${title}<strong>${esc(value)}</strong></div>`}
+function statsView(){const t=stats(games),goal=Math.max(1,Number(read(goalKey))||30),cost=games.reduce((n,g)=>n+['ticket','travel','food'].reduce((a,k)=>a+(Number(record(g)[k])||0),0),0);return `<h2>나의 직관 성적표</h2><div class="cards">${metric('직관 승률',t.rate)}${metric('직관 완료',t.n+'경기')}${metric('전적',`${t.w}승 ${t.d}무 ${t.l}패`)}${metric('최다 직관 연승',t.best+'연승')}${metric('홈 승률',stats(games.filter(g=>g.isHome)).rate)}${metric('원정 승률',stats(games.filter(g=>!g.isHome)).rate)}${metric('기록한 총 비용',cost.toLocaleString('ko-KR')+'원')}</div><div class="extra"><label>직관 목표 (경기)<input id="goal" type="number" min="1" max="144" value="${Math.min(144,goal)}"></label><div class="bar"><i style="width:${Math.min(100,100*t.n/goal)}%"></i></div><small>${t.n} / ${goal}경기</small><button id="shareCard">성적표 이미지 저장</button></div><h3>상대팀별 승률</h3>${groupStats('opp')}<h3>구장별 승률</h3>${groupStats('stadium')}<p class="statusline">승률 = 승 ÷ (승+패). 무승부·우취 제외. 미기록 결과는 연승을 끊습니다.</p>`}
+function groupStats(k){return [...new Set(games.map(g=>g[k]))].map(v=>{const t=stats(games.filter(g=>g[k]===v));return `<div class="mini">${esc(v)} · ${t.w}승 ${t.d}무 ${t.l}패 · ${t.rate}<div class="bar"><i style="width:${parseFloat(t.rate)||0}%"></i></div></div>`}).join('')}
+function stamps(){const venues=[...new Set(games.map(g=>g.stadium))],n=venues.filter(v=>games.some(g=>g.stadium===v&&attended(g))).length;return `<h2>야구장 도장 깨기</h2><p>LG 편성 구장 기준 ${n} / ${venues.length}곳 방문</p><div class="cards">${venues.map(v=>{const c=games.filter(g=>g.stadium===v&&attended(g)).length;return metric(esc(v),c?'✓ '+c+'경기':'미방문')}).join('')}</div>`}
+function detail(){const g=games.find(g=>g.id===selected);if(!g)return;const r=record(g);$('detailPanel').innerHTML=`<div class="dp-date">${esc(g.date)} (${wd(g.date)}) <span class="dp-pill ${g.isHome?'home':'away'}">${g.isHome?'HOME':'AWAY'}</span></div><div class="dp-match"><div class="team-side"><div class="team-name">${g.isHome?esc(g.opp):'LG'}</div><div class="team-role">AWAY</div></div><b>VS</b><div class="team-side"><div class="team-name">${g.isHome?'LG':esc(g.opp)}</div><div class="team-role">HOME</div></div></div><div class="stadium-banner"><div class="sb-left"><div class="sb-k">경기 장소</div><div class="sb-v">${esc(g.stadiumFull)}</div></div><div class="sb-time">${esc(g.time)}</div></div>${g.tag?`<p>${esc(g.tag)}</p>`:''}<div class="extra"><label>직관 상태<select id="attendance">${[['','미정'],['plan','직관 예정'],['booked','예매 완료'],['done','직관 완료']].map(([k,v])=>`<option value="${k}" ${r.status===k?'selected':''}>${v}</option>`).join('')}</select></label><label>경기 결과<select id="result">${[['','미기록'],...Object.entries(resultName)].map(([k,v])=>`<option value="${k}" ${r.result===k?'selected':''}>${v}</option>`).join('')}</select></label><div class="cards">${field('lgScore','LG 점수',r,'number')}${field('oppScore','상대 점수',r,'number')}${field('seat','좌석',r)}${field('companion','동행인',r)}${field('mvp','오늘의 MVP',r)}${field('ticket','티켓 비용(원)',r,'number')}${field('travel','교통비(원)',r,'number')}${field('food','먹거리(원)',r,'number')}</div><label>직관 일기<textarea id="memo" maxlength="2000">${esc(r.memo||'')}</textarea></label><label>사진 1장 (압축 저장)<input id="photo" type="file" accept="image/*"></label>${typeof r.photo==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r.photo)?`<img class="photo" src="${r.photo}" alt="내 직관 사진"><button id="removePhoto">사진 삭제</button>`:''}<div id="saved" role="status" class="statusline"></div><a class="prompt-link" href="${g.isHome?'https://www.lgtwins.com/branch':'https://www.koreabaseball.com/kbo/league/map.aspx'}" target="_blank" rel="noopener">공식 티켓 예매 안내</a><button id="ics">휴대폰 캘린더에 추가 (.ics)</button></div>`;
+for(const [id,k] of [['attendance','status'],['result','result']])$(id).onchange=()=>{if(update(g,{[k]:$(id).value}))render()};for(const k of ['lgScore','oppScore','seat','companion','mvp','ticket','travel','food','memo'])$(k).oninput=()=>{const el=$(k);let v=el.value;if(el.type==='number'&&v!==''&&(!Number.isFinite(Number(v))||Number(v)<0||Number(v)>100000000||!Number.isInteger(Number(v)))){$('saved').textContent='0 이상의 정수를 입력하세요';return}if(update(g,{[k]:v})){$('saved').textContent='저장 완료';hero()}};
+$('photo').onchange=async()=>{try{const f=$('photo').files[0];if(!f)return;if(f.size>20000000)throw Error();const img=new Image(),url=URL.createObjectURL(f);try{img.src=url;await img.decode();const c=document.createElement('canvas'),scale=Math.min(1,800/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);if(update(g,{photo:c.toDataURL('image/jpeg',.65)}))render()}finally{URL.revokeObjectURL(url)}}catch{$('saved').textContent='사진을 읽을 수 없어요. JPG 또는 PNG를 사용해 주세요.'}};if($('removePhoto'))$('removePhoto').onclick=()=>{if(update(g,{photo:''}))render()};$('ics').onclick=()=>{const ds=g.date.replaceAll('-',''),next=new Date(dateObj(g.date).getTime()+86400000),end=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(next).replaceAll('-','');const clean=x=>String(x).replaceAll('\\','\\\\').replaceAll('\n','\\n').replaceAll(',','\\,').replaceAll(';','\\;').replaceAll('\r','');download('LG-'+ds+'.ics',new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ONAIR MOM//LG 2027//KO\r\nBEGIN:VEVENT\r\nUID:${g.id}@onairmom\r\nDTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z\r\nDTSTART;VALUE=DATE:${ds}\r\nDTEND;VALUE=DATE:${end}\r\nSUMMARY:${clean('LG vs '+g.opp)}\r\nLOCATION:${clean(g.stadiumFull)}\r\nDESCRIPTION:${clean(g.time+' / 시간 변경 확인 필요')}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`],{type:'text/calendar'}))};}
+function field(k,label,r,type='text'){return `<label>${label}<input id="${k}" type="${type}" ${type==='number'?'min="0" max="100000000" step="1"':'maxlength="200"'} value="${esc(r[k]??'')}"></label>`}
+function render(){hero();for(const [id,v] of [['calendarTab','calendar'],['listTab','list'],['myTab','my'],['statsTab','stats'],['stampTab','stamp'],['diaryTab','diary']])$(id).classList.toggle('active',tab===v);const calendarMode=tab==='calendar', browse=calendarMode||tab==='list'||tab==='my';$('monthBar').hidden=!calendarMode;$('filterRow').hidden=!browse;$('oppRow').hidden=!browse;$('detailPanel').hidden=tab==='stats'||tab==='stamp';buttons('monthBar',Array.from({length:10},(_,i)=>[i+3,(i+3)+'월']),month,v=>{month=v;render()},'m-tab');buttons('filterRow',[['all','전체'],['home','홈'],['away','원정'],['jamsil','잠실'],['plan','직관 예정'],['booked','예매 완료'],['done','직관 완료']],filter,v=>{filter=v;render()},'f-chip');buttons('oppRow',['전체','두산','한화','KIA','삼성','롯데','SSG','KT','NC','키움'].map(x=>[x,x==='전체'?'전체 상대':x]),opp,v=>{opp=v;render()},'o-chip');$('mainView').innerHTML=calendarMode?calendar():tab==='stats'?statsView():tab==='stamp'?stamps():tab==='diary'?'<h2>직관 일기</h2>'+listView(games.filter(g=>{const r=record(g);return r.memo||r.photo||r.status==='done'})):tab==='my'?'<h2>나의 직관</h2>'+listView(games.filter(g=>record(g).status&&match(g))):listView(games.filter(match));$('mainView').querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>choose(b.dataset.game));if(!$('detailPanel').hidden)detail();if($('goal'))$('goal').onchange=()=>{if(write(goalKey,String(Math.max(1,Math.min(144,Number($('goal').value)||30)))))render()};if($('shareCard'))$('shareCard').onclick=shareCard;}
+function shareCard(){const t=stats(games),c=document.createElement('canvas');c.width=1080;c.height=1080;const x=c.getContext('2d');x.fillStyle='#121216';x.fillRect(0,0,1080,1080);x.fillStyle='#C30452';x.fillRect(0,0,1080,24);x.textAlign='center';function text(v,y,size,color='#fff'){x.fillStyle=color;x.font=`bold ${size}px sans-serif`;x.fillText(v,540,y)}text('2027 LG TWINS',145,66);text('나의 직관 성적표',240,55);text(t.rate,480,180,'#FF5793');text('직관 승률',550,46);text(`${t.n}경기  ·  ${t.w}승 ${t.d}무 ${t.l}패`,700,58);text(`최다 연승 ${t.best}경기`,800,48);text('온에어맘 · 비공식 팬 달력',930,32);text('young91822-debug.github.io/lg-twins-2027/',990,30);c.toBlob(b=>{if(b)download('LG-2027-직관성적표.png',b)},'image/png')}
+for(const [id,v] of [['calendarTab','calendar'],['listTab','list'],['myTab','my'],['statsTab','stats'],['stampTab','stamp'],['diaryTab','diary']])$(id).onclick=()=>{tab=v;filter='all';opp='전체';render()};$('today').onclick=()=>{const t=today();month=t.startsWith('2027-')?Math.max(3,Number(t.slice(5,7))):3;tab='calendar';filter='all';opp='전체';const g=games.find(g=>g.date>=t);if(g)selected=g.id;render()};$('theme').onclick=()=>{const dark=!document.body.classList.contains('dark');document.body.classList.toggle('dark',dark);write(prefix+'dark',dark?'1':'0')};document.body.classList.toggle('dark',read(prefix+'dark')==='1');
+function keys(){return Object.keys(localStorage).filter(k=>k.startsWith(prefix+'game_')||k===goalKey)}
+function ask(msg,fn){pending=fn;$('confirmText').textContent=msg;$('confirmBox').hidden=false}
+$('no').onclick=()=>{$('confirmBox').hidden=true;pending=null};$('yes').onclick=()=>{try{pending?.();render()}catch{$('recordStatus').textContent='처리 실패: 저장 공간을 확인하세요.'}finally{$('confirmBox').hidden=true;pending=null}};
+$('backup').onclick=()=>{download('LG-2027-backup.json',new Blob([JSON.stringify({season:2027,version:2,records:Object.fromEntries(keys().map(k=>[k,read(k)]))})],{type:'application/json'}));$('recordStatus').textContent='백업 파일 생성 완료'};
+$('reset').onclick=()=>ask('2027년 개인 기록을 모두 지울까요? 먼저 백업하세요.',()=>{for(const k of Object.keys(localStorage))if(keys().includes(k)||/^g_(LG-2027-\d\d-\d\d(?:-[\w-]+)?|2027-\d\d-\d\d)_(go|res|memo)$/.test(k))localStorage.removeItem(k);$('recordStatus').textContent='초기화 완료'});
+$('restore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async()=>{try{const f=$('restoreFile').files[0];if(!f)return;if(f.size>15000000)throw Error();const d=JSON.parse(await f.text());if(d.season!==2027||!d.records||Array.isArray(d.records))throw Error();const entries=Object.entries(d.records);for(const [k,v] of entries){if(typeof v!=='string')throw Error();if(d.version===2){if(k===goalKey){if(!/^\d{1,3}$/.test(v)||+v<1||+v>144)throw Error();continue}if(!/^lg2027_v2_game_LG-[\w-]+$/.test(k))throw Error();const r=JSON.parse(v);if(!r||typeof r!=='object'||Array.isArray(r)||Object.entries(r).some(([a,b])=>!['status','result','memo','seat','companion','mvp','ticket','travel','food','lgScore','oppScore','photo'].includes(a)||typeof b!=='string'||b.length>(a==='photo'?1000000:2000))||!['','plan','booked','done'].includes(r.status||'')||!['','W','L','D','R'].includes(r.result||''))throw Error();}else if(!/^g_LG-2027-[\w-]+_(go|res|memo)$/.test(k)||v.length>2000)throw Error();}ask('백업 기록을 병합할까요? 같은 경기 기록은 백업값으로 변경됩니다.',()=>{for(const [k,v] of entries){if(!write(k,v))throw Error()}if(d.version!==2){for(const g of games){const pre='g_'+g.id+'_',patch={};if(Object.hasOwn(d.records,pre+'go'))patch.status=d.records[pre+'go']==='1'?'done':'';if(Object.hasOwn(d.records,pre+'res'))patch.result=d.records[pre+'res'];if(Object.hasOwn(d.records,pre+'memo'))patch.memo=d.records[pre+'memo'];if(Object.keys(patch).length&&!update(g,patch))throw Error()}}$('recordStatus').textContent='복원 완료'});}catch{$('recordStatus').textContent='올바른 백업 파일이 아닙니다.'}finally{$('restoreFile').value=''}};
+load(FALLBACK);render();(async()=>{try{const r=await fetch('./schedule.json',{cache:'no-store'});if(!r.ok)throw Error();load(await r.json());$('loadStatus').textContent='외부 일정 파일 사용 중';render()}catch{$('loadStatus').textContent='내장 일정 사용 중 (외부 파일 로딩 실패)'}})();
+</script></body></html>
